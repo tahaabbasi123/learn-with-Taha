@@ -1,0 +1,981 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #050508;
+  --foreground: #F0F0F5;
+  --card: #0A0A10;
+  --card-foreground: #F0F0F5;
+  --popover: #050508;
+  --popover-foreground: #F0F0F5;
+  --primary: #00B4FF;
+  --primary-foreground: #ffffff;
+  --secondary: #1A1A24;
+  --secondary-foreground: #ffffff;
+  --muted: #111118;
+  --muted-foreground: #F0F0F5;
+  --accent: #00B4FF;
+  --accent-foreground: #ffffff;
+  --destructive: #FF3B5C;
+  --border: rgba(0, 180, 255, 0.10);
+  --input: rgba(0, 180, 255, 0.10);
+  --ring: #00B4FF;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: #050508;
+  --sidebar-foreground: #F0F0F5;
+  --sidebar-primary: #00B4FF;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #111118;
+  --sidebar-accent-foreground: #F0F0F5;
+  --sidebar-border: rgba(0, 180, 255, 0.10);
+  --sidebar-ring: #00B4FF;
+}
+
+/* ============================================================
+   LEARN WITH TAHA - NEON BLUE SPACE THEME
+   Deep Space + Neon Blue + Glow
+   ============================================================ */
+
+:root {
+  --primary-dark: #050508;
+  --secondary-deep: #0A0A10;
+  --accent-neon: #00B4FF;
+  --accent-neon-glow: #00D4FF;
+  --accent-neon-dark: #0088CC;
+  --text-light: #F0F0F5;
+  --text-muted: #94A3B8;
+  --white: #ffffff;
+  --black: #000000;
+  --surface: #111118;
+  --surface-light: #1A1A24;
+  --glass-bg: rgba(0, 180, 255, 0.06);
+  --glass-border: rgba(0, 180, 255, 0.12);
+  --neon-glass: rgba(0, 212, 255, 0.1);
+  --neon-border: rgba(0, 212, 255, 0.2);
+  --font-heading: var(--font-heading), 'Playfair Display', serif;
+  --font-body: var(--font-body), 'Poppins', sans-serif;
+  --font-arabic: var(--font-arabic), 'Amiri', serif;
+  --section-padding: 100px;
+  --container-padding: 20px;
+  --radius-custom-sm: 8px;
+  --radius-custom-md: 16px;
+  --radius-custom-lg: 24px;
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+/* ============================================================
+   SPACE BACKGROUND EFFECTS
+   ============================================================ */
+
+.space-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -10;
+  pointer-events: none;
+  background: #050508;
+}
+
+.aurora {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,180,255,0.03) 0%, transparent 40%, transparent 60%, rgba(0,212,255,0.02) 100%);
+  animation: aurora 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes aurora {
+  0% { opacity: 0.5; transform: translateY(-5%); }
+  100% { opacity: 1; transform: translateY(5%); }
+}
+
+.space-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0,180,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,180,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid-move 30s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes grid-move {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(60px); }
+}
+
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.6;
+  animation: nebula-drift var(--nebula-duration, 25s) ease-in-out infinite alternate;
+  animation-delay: var(--nebula-delay, 0s);
+  pointer-events: none;
+}
+
+@keyframes nebula-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -20px) scale(1.1); }
+}
+
+.galaxy-spiral {
+  position: absolute;
+  border-radius: 50%;
+  animation: galaxy-rotate var(--galaxy-duration, 80s) linear infinite;
+  animation-delay: var(--galaxy-delay, 0s);
+  pointer-events: none;
+}
+
+@keyframes galaxy-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.space-debris {
+  position: absolute;
+  border: 1px solid rgba(0,180,255,0.08);
+  border-radius: 3px;
+  animation: debris-float var(--debris-duration, 20s) ease-in-out infinite;
+  animation-delay: var(--debris-delay, 0s);
+  pointer-events: none;
+}
+
+@keyframes debris-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+  50% { transform: translateY(-30px) rotate(180deg); opacity: 0.8; }
+}
+
+.hex-grid {
+  background-image: radial-gradient(circle, rgba(0,180,255,0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.scanlines {
+  position: relative;
+}
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ============================================================
+   NEON DIVIDER
+   ============================================================ */
+
+.neon-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,180,255,0.3), rgba(0,212,255,0.5), rgba(0,180,255,0.3), transparent);
+  margin: 0 auto;
+  max-width: 800px;
+  position: relative;
+}
+
+.neon-divider::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,0.15), transparent);
+  filter: blur(3px);
+}
+
+/* ============================================================
+   3D CARD EFFECTS
+   ============================================================ */
+
+.card-3d {
+  perspective: 1000px;
+}
+.card-3d-inner {
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+.card-3d:hover .card-3d-inner {
+  transform: rotateY(5deg) rotateX(3deg);
+}
+
+/* ============================================================
+   SECTION SPACING & HEADERS
+   ============================================================ */
+
+.section-padding {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 15px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-neon), var(--accent-neon-glow));
+  border-radius: 2px;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-top: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 32px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-custom-sm);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  min-height: 44px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-neon), var(--accent-neon-dark));
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(0, 180, 255, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 180, 255, 0.5);
+  background: linear-gradient(135deg, #33C4FF, var(--accent-neon));
+}
+
+/* Premium shimmer on hover */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255,255,255,0.1) 50%,
+    transparent 100%
+  );
+  transform: rotate(45deg) translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-primary:hover::after {
+  transform: rotate(45deg) translateX(100%);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-light);
+  border: 2px solid var(--accent-neon);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-neon);
+  color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 180, 255, 0.3);
+}
+
+.btn-highlighted {
+  background: linear-gradient(135deg, var(--accent-neon-glow), var(--accent-neon));
+  color: #050508;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+  font-weight: 700;
+}
+
+.btn-highlighted:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 212, 255, 0.5);
+  background: linear-gradient(135deg, #33DFFF, var(--accent-neon-glow));
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: var(--white);
+}
+
+.btn-whatsapp:hover {
+  background: #20BA5A;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+
+.btn-call {
+  background: linear-gradient(135deg, var(--accent-neon), var(--accent-neon-dark));
+  color: var(--white);
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 4px 15px rgba(0, 180, 255, 0.3); }
+  50% { box-shadow: 0 4px 30px rgba(0, 180, 255, 0.7); }
+}
+
+/* ============================================================
+   SCROLL ANIMATIONS
+   ============================================================ */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scale-in {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scale-in.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ============================================================
+   PARTICLES
+   ============================================================ */
+
+.particle {
+  position: absolute;
+  background: #00B4FF;
+  border-radius: 50%;
+  animation: float-particle linear infinite;
+  opacity: 0;
+}
+
+.particle.white {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  5% { opacity: 0.6; }
+  95% { opacity: 0.6; }
+  100% {
+    transform: translateY(-100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   MATRIX PARTICLES
+   ============================================================ */
+
+.matrix-particle {
+  position: absolute;
+  color: rgba(0, 180, 255, 0.15);
+  font-size: 14px;
+  animation: matrix-fall linear infinite;
+  pointer-events: none;
+  font-family: monospace;
+}
+
+@keyframes matrix-fall {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* ============================================================
+   HERO ANIMATIONS
+   ============================================================ */
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce-scroll {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-12px); }
+  60% { transform: translateY(-6px); }
+}
+
+@keyframes phone-ring {
+  0%, 100% { transform: rotate(0deg); }
+  10%, 30%, 50%, 70%, 90% { transform: rotate(-12deg); }
+  20%, 40%, 60%, 80% { transform: rotate(12deg); }
+}
+
+@keyframes pulse-play {
+  0%, 100% {
+    box-shadow: 0 10px 40px rgba(0, 180, 255, 0.4);
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    box-shadow: 0 10px 60px rgba(0, 180, 255, 0.7);
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* ============================================================
+   TEXT EFFECTS
+   ============================================================ */
+
+.gradient-text {
+  background: linear-gradient(135deg, #00B4FF, #00D4FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.neon-text {
+  text-shadow: 0 0 10px rgba(0,180,255,0.3), 0 0 20px rgba(0,180,255,0.2), 0 0 40px rgba(0,180,255,0.1);
+}
+
+.glitch-text {
+  position: relative;
+}
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.glitch-text:hover::before {
+  opacity: 0.8;
+  color: #00B4FF;
+  animation: glitch-1 0.3s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  transform: translate(-2px);
+}
+.glitch-text:hover::after {
+  opacity: 0.8;
+  color: #00D4FF;
+  animation: glitch-2 0.3s infinite;
+  clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  transform: translate(2px);
+}
+
+@keyframes glitch-1 {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+@keyframes glitch-2 {
+  0% { transform: translate(0); }
+  20% { transform: translate(2px, -2px); }
+  40% { transform: translate(2px, 2px); }
+  60% { transform: translate(-2px, -2px); }
+  80% { transform: translate(-2px, 2px); }
+  100% { transform: translate(0); }
+}
+
+/* ============================================================
+   GLOW RING FOR FEATURED CARD
+   ============================================================ */
+
+.glow-ring {
+  box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.3),
+              0 0 20px rgba(0, 212, 255, 0.1),
+              0 0 40px rgba(0, 212, 255, 0.05);
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--primary-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00B4FF;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00D4FF;
+}
+
+/* ============================================================
+   ANIMATED BORDER GRADIENT
+   ============================================================ */
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.animated-border {
+  --angle: 0deg;
+  border-image: conic-gradient(from var(--angle), var(--accent-neon), var(--accent-neon-glow), var(--accent-neon)) 1;
+  animation: rotate-border 4s linear infinite;
+}
+
+@keyframes rotate-border {
+  to { --angle: 360deg; }
+}
+
+/* ============================================================
+   FLOATING GEOMETRIC SHAPES
+   ============================================================ */
+
+.geo-shape {
+  position: absolute;
+  border: 1px solid rgba(0, 180, 255, 0.08);
+  border-radius: 50%;
+  animation: geo-float 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes geo-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-30px) rotate(90deg); }
+  50% { transform: translateY(-10px) rotate(180deg); }
+  75% { transform: translateY(-25px) rotate(270deg); }
+}
+
+/* ============================================================
+   CARD SHINE
+   ============================================================ */
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 180, 255, 0.04),
+    rgba(0, 212, 255, 0.03),
+    transparent
+  );
+  transition: left 0.6s ease;
+  z-index: 1;
+}
+
+.card-shine:hover::before {
+  left: 100%;
+}
+
+/* ============================================================
+   3D FLOAT & RING ANIMATIONS
+   ============================================================ */
+
+.ring-3d {
+  animation: ring-float 15s ease-in-out infinite;
+}
+
+@keyframes ring-float {
+  0%, 100% { transform: rotateX(60deg) rotateZ(0deg); }
+  50% { transform: rotateX(60deg) rotateZ(180deg); }
+}
+
+.float-3d {
+  animation: float-3d 8s ease-in-out infinite;
+}
+
+@keyframes float-3d {
+  0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+  25% { transform: translateY(-20px) rotateX(5deg) rotateY(10deg); }
+  50% { transform: translateY(-10px) rotateX(0deg) rotateY(0deg); }
+  75% { transform: translateY(-25px) rotateX(-5deg) rotateY(-10deg); }
+}
+
+/* ============================================================
+   WHATSAPP FLOAT ANIMATION
+   ============================================================ */
+
+.wa-float {
+  animation: wa-float 3s ease-in-out infinite;
+}
+
+@keyframes wa-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.wa-float::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(37, 211, 102, 0.4);
+  animation: wa-pulse 2s ease-in-out infinite;
+}
+
+@keyframes wa-pulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ==================================================================
+   MOBILE RESPONSIVE - TABLET (768px)
+   ================================================================== */
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 70px;
+  }
+
+  .section-padding {
+    padding-top: var(--section-padding);
+    padding-bottom: var(--section-padding);
+  }
+
+  .section-header {
+    margin-bottom: 45px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    margin-top: 16px;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    gap: 8px;
+  }
+
+  /* Reduce geo-shape sizes on tablet */
+  .geo-shape {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+
+  /* Touch-friendly improvements for interactive elements */
+  button,
+  a.btn,
+  [role="button"] {
+    min-height: 44px;
+  }
+
+  /* Better modal styling on tablet */
+  .modal-content {
+    margin: 20px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+}
+
+/* ==================================================================
+   MOBILE RESPONSIVE - SMALL MOBILE (640px)
+   ================================================================== */
+@media (max-width: 640px) {
+  :root {
+    --section-padding: 60px;
+  }
+
+  .section-padding {
+    padding-top: var(--section-padding);
+    padding-bottom: var(--section-padding);
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
+    margin-top: 15px;
+    padding: 0 10px;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+    gap: 8px;
+    min-height: 44px;
+  }
+
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .btn-highlighted:hover,
+  .btn-whatsapp:hover {
+    transform: translateY(-1px);
+  }
+
+  .card-shine::before {
+    display: none;
+  }
+
+  /* Prevent iOS zoom on focus - min 16px font for inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="search"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  /* Hero section responsive padding */
+  .section-padding {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Ensure buttons have proper min-height for touch targets */
+  button,
+  a.btn,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  textarea {
+    min-height: 100px;
+  }
+}
+
+/* ==================================================================
+   MOBILE RESPONSIVE - TINY SCREENS (480px)
+   ================================================================== */
+@media (max-width: 480px) {
+  :root {
+    --section-padding: 50px;
+  }
+
+  .section-padding {
+    padding-top: var(--section-padding);
+    padding-bottom: var(--section-padding);
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+    margin-top: 12px;
+    padding: 0 5px;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .btn {
+    padding: 11px 20px;
+    font-size: 0.875rem;
+    gap: 6px;
+    min-height: 44px;
+    border-radius: var(--radius-custom-sm);
+  }
+
+  /* Hide or drastically shrink geo-shapes on tiny screens */
+  .geo-shape {
+    transform: scale(0.4);
+    opacity: 0.3;
+  }
+
+  /* Tighter spacing on cards */
+  .card-shine {
+    padding: 16px !important;
+  }
+
+  /* Prevent iOS zoom on focus - min 16px font for inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="search"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  /* Ensure touch targets are at least 44px */
+  button,
+  a.btn,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* --- Overflow handling for long content --- */
+.overflow-wrap-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* --- Modal improvements for mobile --- */
+@media (max-width: 640px) {
+  .modal-content {
+    margin: 16px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
